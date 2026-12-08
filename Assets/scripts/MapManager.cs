@@ -14,6 +14,10 @@ public class MapManager : MonoBehaviour
     [SerializeField]
     private GameObject playerPrefab;
 
+    [SerializeField]
+    private AreaExit[] areaExits;
+    public AreaExit[] AreaExits { get { return areaExits; } }
+
     public static MapManager instance;
 
     public Player FindPlayer()
@@ -29,6 +33,9 @@ public class MapManager : MonoBehaviour
             GeneratePlayer();
         else
             player = FindPlayer();
+
+        if (Settings.isWarping)
+            MovePlayerToSpawnPoint();
     }
 
     void Start()
@@ -47,5 +54,11 @@ public class MapManager : MonoBehaviour
         player = playerObj.GetComponent<Player>();
 
         Settings.isNewGame = false;
+    }
+    private void MovePlayerToSpawnPoint()
+    {
+        int id = Settings.enterPointId;
+        player.transform.position = areaExits[id].SpawnPoint.transform.position;
+        Settings.isWarping = false;
     }
 }

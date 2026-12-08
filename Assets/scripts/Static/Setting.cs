@@ -4,7 +4,10 @@ using UnityEngine.Tilemaps;
 public class Settings
 {
     public static bool isNewGame = true;
-    void Start()
+
+    public static int enterPointId;
+    public static bool isWarping = false;
+   /* void Start()
     {
         
     }
@@ -12,5 +15,5 @@ public class Settings
     void Update()
     {
         
-    }
+    } */
 }
