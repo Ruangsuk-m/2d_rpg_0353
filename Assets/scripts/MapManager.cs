@@ -18,6 +18,10 @@ public class MapManager : MonoBehaviour
     private AreaExit[] areaExits;
     public AreaExit[] AreaExits { get { return areaExits; } }
 
+    [SerializeField]
+    private Hero[] heros;
+    public Hero[] Heros { get { return heros; } set { heros = value; } }
+
     public static MapManager instance;
 
     public Player FindPlayer()
